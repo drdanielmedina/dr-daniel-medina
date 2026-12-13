@@ -1,0 +1,66 @@
+/* Loaded last so responsive containment always wins over editorial component rules. */
+@media(max-width:1100px){
+  .doctor{grid-template-columns:1fr}
+  .doctor-copy{min-width:0}
+  .credentials{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:1000px){
+  .hero-photo{overflow:hidden}
+  .hero-photo .hero-background{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.3) 0%,#000 14%);mask-image:linear-gradient(90deg,rgba(0,0,0,.3) 0%,#000 14%)}
+  .hero-photo figcaption{max-width:calc(100% - 2.4rem);white-space:normal}
+  .procedure-entry{grid-template-columns:56px minmax(0,1fr) auto;gap:1rem}
+  .procedure-entry div{display:block}
+  .procedure-entry .eyebrow{margin-bottom:.35rem}
+  .procedure-entry p{margin:.55rem 0}
+  .procedure-entry .card-link{font-size:.86rem}
+}
+@media(max-width:600px){
+  .credentials{grid-template-columns:1fr 1fr}
+}
+@media(min-width:1001px){
+  .hero-photo .hero-cutout{
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.62) 10%,#000 24%);
+    mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.62) 10%,#000 24%);
+  }
+}
+
+/* Featured procedures return to a vertical card composition. */
+.procedure-directory{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:1px;
+  border:1px solid #aaa;
+  background:#aaa;
+}
+.procedure-entry{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  min-height:470px;
+  gap:2rem;
+  padding:2rem;
+  border:0;
+  background:#fff;
+}
+.procedure-entry:hover{padding:2rem;background:#f1f1ee}
+.procedure-entry>span{display:block}
+.procedure-entry div{
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:0;
+}
+.procedure-entry .eyebrow{margin:0 0 1.15rem}
+.procedure-entry h3{margin:0 0 1.2rem;font-size:clamp(2.1rem,3.2vw,3.4rem)}
+.procedure-entry p{margin:0 0 2rem}
+.procedure-entry .card-link{margin-top:auto;white-space:normal}
+.procedure-entry:after{position:absolute;right:2rem;bottom:1.75rem}
+
+@media(max-width:900px){
+  .procedure-directory{grid-template-columns:1fr}
+  .procedure-entry{min-height:330px;padding:1.6rem}
+  .procedure-entry:hover{padding:1.6rem}
+  .procedure-entry:after{right:1.6rem;bottom:1.35rem}
+}
