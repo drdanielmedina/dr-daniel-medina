@@ -29,14 +29,18 @@
 #doctor .doctor-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% center}
 #doctor h2{margin:.65rem 0 1.5rem;font-size:clamp(2.6rem,4.2vw,5rem)}
 #doctor .doctor-copy>p:not(.eyebrow){margin:0 0 .85rem;max-width:68ch;line-height:1.6}
-#doctor .credentials{gap:0;border-radius:18px;overflow:hidden;background:white;margin:1.6rem 0;grid-template-columns:repeat(4,minmax(0,1fr))}
+.doctor-credentials{margin-top:1.6rem;background:white;border-radius:18px;overflow:hidden;container-type:inline-size}
+#doctor .credentials{gap:0;margin:0;grid-template-columns:repeat(4,minmax(0,1fr))}
 #doctor .credential-logo{height:clamp(78px,6vw,106px);box-shadow:none;border-radius:0;padding:clamp(10px,1vw,20px)}
 #doctor .credential-logo img{max-height:50px}
-#doctor .membership{display:flex;align-items:center;gap:1.25rem;padding-top:1.45rem;border-top:1px solid #0002}
-.membership>a{flex:0 0 60px}
-.membership img{width:100%}
-#doctor .membership p{font:400 clamp(1.35rem,1.65vw,2rem)/1.16 var(--serif);margin:0;text-wrap:balance}
-.member-links{display:flex;flex-wrap:wrap;gap:.65rem 1.4rem;margin-top:.9rem;font-size:.9rem;text-decoration:underline;text-underline-offset:4px}
+#doctor .membership{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:.9rem 1.2rem;margin:0 4%;padding:1.1rem 0;border-top:1px solid #0002}
+.membership img{width:100%;display:block}
+#doctor .membership p{font:400 1rem/1.45 var(--sans);margin:0;text-wrap:balance}
+.member-diploma{font-size:.92rem;font-weight:600;text-decoration:underline;text-underline-offset:5px;padding:.5rem 0}
+@container (max-width:510px){
+  #doctor .membership{grid-template-columns:40px 1fr;gap:.25rem .9rem}
+  .member-diploma{grid-column:2}
+}
 @media(max-width:950px){
   #doctor{grid-template-columns:1fr}
   #doctor .doctor-photo{aspect-ratio:16/10}
@@ -44,8 +48,6 @@
 @media(max-width:560px){
   #doctor .credentials{grid-template-columns:1fr 1fr}
   #doctor .credential-logo img{max-width:118px}
-  #doctor .membership{align-items:flex-start;gap:14px}
-  .membership>a{flex-basis:43px}
 }
 .site-footer-links{flex-wrap:wrap}
 .form-policy{grid-column:1/-1;font-size:.92rem;text-decoration:underline}
