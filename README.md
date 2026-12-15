@@ -12,7 +12,7 @@ python3 -m http.server 4173 -d dist
 
 Abre `http://localhost:4173`.
 
-## Publicación
+## Publicación 15 12 2026
 
 El contenido desplegable está dentro de `dist/`. Puede publicarse directamente en GitHub Pages, Vercel, Netlify o cualquier hosting estático.
 
