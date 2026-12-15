@@ -142,6 +142,7 @@ const procedureEnglish = {
   "Descubre si Avéli® es el tratamiento adecuado para mejorar la apariencia de tu piel. Agenda una valoración personalizada con el Dr. Daniel Medina y conoce las alternativas de tratamiento según tu anatomía y tus objetivos.": "Find out if Avéli® is right for your skin. Schedule a consultation with Dr. Daniel Medina to discuss options suited to your anatomy and goals.",
   "Una piel de apariencia más lisa y uniforme, respetando las características naturales de tu cuerpo. Cada anatomía, tratamiento y proceso de recuperación es diferente. Los resultados pueden variar de una paciente a otra.": "Smoother, more even-looking skin that respects your natural features. Anatomy, treatment and recovery vary. Results differ between patients.",
   "Glúteos y muslos.": "Buttocks and thighs.",
+  "Conoce los resultados de pacientes que se han realizado el tratamiento para la celulitis con Avéli®.": "See results from patients who have had Avéli® treatment for cellulite.",
   "Qué puedes esperar": "What to expect",
   "Miembro de número de la Sociedad Colombiana de Cirugía Plástica.": "Full member of the Colombian Society of Plastic Surgery.",
   "Atención personalizada por WhatsApp.": "Personalized support via WhatsApp.",
