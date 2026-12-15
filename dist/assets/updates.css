@@ -24,21 +24,28 @@
 .procedures a.procedure-entry.reveal h3{font-size:clamp(1.85rem,3vw,3.6rem);text-wrap:balance}
 .procedures a.procedure-entry.reveal .card-link{border-color:#fff9}
 .procedures a.procedure-entry.reveal>div{margin-top:auto;text-shadow:0 1px 10px #0009}
-.membership{margin-top:1.25rem;container-type:inline-size}
-.member-card{display:grid;grid-template-columns:30% 1fr;align-items:center;background:white;border-radius:24px;overflow:hidden}
-.member-card>a{height:100%;position:relative}
-.member-card>a img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:center 39%}
-.member-card>div{padding:clamp(18px,4cqw,36px)}
-.member-society{display:flex;align-items:center;gap:12px;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.13em}
-.member-society img{width:42px}
-.membership .member-card h3{font:400 clamp(1.5rem,5cqw,2.55rem)/1.1 var(--serif);letter-spacing:-.025em;text-wrap:balance;margin:1rem 0}
-.membership .member-link{display:inline-block;font-size:.94rem;text-decoration:underline;text-underline-offset:4px}
-.membership .registry{margin-top:1.25rem;font-size:.87rem;color:#525252}
-@container (max-width:440px){
-  .member-card{grid-template-columns:32% 1fr;border-radius:18px}
-  .member-society{font-size:.62rem;letter-spacing:.08em;gap:6px}
-  .member-society img{width:32px}
-  .membership .member-card h3{font-size:1.32rem}
+#doctor{display:grid;grid-template-columns:44% minmax(0,1fr);gap:clamp(32px,5vw,88px);align-items:stretch;padding-block:clamp(48px,6vw,100px)}
+#doctor .doctor-photo{position:relative;min-height:0;aspect-ratio:auto;margin:0}
+#doctor .doctor-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% center}
+#doctor h2{margin:.65rem 0 1.5rem;font-size:clamp(2.6rem,4.2vw,5rem)}
+#doctor .doctor-copy>p:not(.eyebrow){margin:0 0 .85rem;max-width:68ch;line-height:1.6}
+#doctor .credentials{gap:0;border-radius:18px;overflow:hidden;background:white;margin:1.6rem 0;grid-template-columns:repeat(4,minmax(0,1fr))}
+#doctor .credential-logo{height:clamp(78px,6vw,106px);box-shadow:none;border-radius:0;padding:clamp(10px,1vw,20px)}
+#doctor .credential-logo img{max-height:50px}
+#doctor .membership{display:flex;align-items:center;gap:1.25rem;padding-top:1.45rem;border-top:1px solid #0002}
+.membership>a{flex:0 0 60px}
+.membership img{width:100%}
+#doctor .membership p{font:400 clamp(1.35rem,1.65vw,2rem)/1.16 var(--serif);margin:0;text-wrap:balance}
+.member-links{display:flex;flex-wrap:wrap;gap:.65rem 1.4rem;margin-top:.9rem;font-size:.9rem;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:950px){
+  #doctor{grid-template-columns:1fr}
+  #doctor .doctor-photo{aspect-ratio:16/10}
+}
+@media(max-width:560px){
+  #doctor .credentials{grid-template-columns:1fr 1fr}
+  #doctor .credential-logo img{max-width:118px}
+  #doctor .membership{align-items:flex-start;gap:14px}
+  .membership>a{flex-basis:43px}
 }
 .site-footer-links{flex-wrap:wrap}
 .form-policy{grid-column:1/-1;font-size:.92rem;text-decoration:underline}
@@ -73,4 +80,3 @@ html[lang=en] ul.procedure-links li a:after{content:"VIEW"}
 .legal details{margin:2rem 0;padding:1.5rem;background:#f5f4f1;border-radius:18px}
 .legal details a{display:block;padding:.4rem}
 html[lang=es] .legal article[lang=en],html[lang=en] .legal article[lang=es]{display:none}
-.membership a.member-society{text-decoration:none}
