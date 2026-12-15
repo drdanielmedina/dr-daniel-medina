@@ -18,7 +18,7 @@ const configs=[
     seoTitle:'Lipo en Bogotá · Liposucción HD',
     description:'¿Estás considerando una lipo en Bogotá? Conoce la liposucción de alta definición con el Dr. Daniel Medina, sus riesgos, la recuperación y los resultados.',
     intro:'Esculpimos el contorno para revelar la definición natural de tu musculatura.',
-    hero:'assets/doctor-surgery.jpg',gallery:['lipo-hd-1','lipo-hd-2']
+    hero:'assets/doctor-surgery.jpg',gallery:['caso-01', 'caso-02', 'caso-03']
   },
   {
     key:'ribs',slug:'remodelacion-costal-bogota',
@@ -36,26 +36,26 @@ const configs=[
     accent:'Athletic Mom: un plan diseñado para ti.',
     description:'Mommy makeover Athletic Mom para tratar abdomen y mamas después del embarazo con un plan quirúrgico individualizado.',
     intro:'Recupera tu abdomen firme y la posición de tus mamas después de la maternidad, con una técnica especial pensada para recuperar las características atléticas que tenías antes del embarazo.',
-    hero:'assets/doctor-or-20.jpg',gallery:['mommy-1','mommy-2','mommy-3']
+    hero:'assets/doctor-or-20.jpg',gallery:['caso-04', 'caso-05']
   }
 ];
 
 const secondarySpecs=[
-  ['Abdominoplastia','abdominoplastia-bogota','Abdominoplastia','CIRUGÍA CORPORAL · BOGOTÁ',[]],
-  ['Aumento de glúteos','aumento-gluteos-bogota','Aumento de glúteos','CIRUGÍA CORPORAL · BOGOTÁ',[]],
+  ['Abdominoplastia','abdominoplastia-bogota','Abdominoplastia','CIRUGÍA CORPORAL · BOGOTÁ',['caso-06', 'caso-07', 'caso-08', 'caso-09']],
+  ['Aumento de glúteos','aumento-gluteos-bogota','Aumento de glúteos','CIRUGÍA CORPORAL · BOGOTÁ',['caso-10']],
   ['Cirugía de lipedema','cirugia-lipedema-bogota','Cirugía de lipedema','CIRUGÍA CORPORAL · BOGOTÁ',['lipedema-1','lipedema-2','lipedema-3']],
-  ['Mamoplastia de aumento con implantes','mamoplastia-aumento-bogota','Mamoplastia de aumento','CIRUGÍA MAMARIA · BOGOTÁ',[]],
-  ['Pexia mamaria con o sin implantes','pexia-mamaria-bogota','Pexia mamaria con o sin implantes','CIRUGÍA MAMARIA · BOGOTÁ',['pexia-1']],
+  ['Mamoplastia de aumento con implantes','mamoplastia-aumento-bogota','Mamoplastia de aumento','CIRUGÍA MAMARIA · BOGOTÁ',['caso-11', 'caso-12', 'caso-13', 'caso-14']],
+  ['Pexia mamaria con o sin implantes','pexia-mamaria-bogota','Pexia mamaria con o sin implantes','CIRUGÍA MAMARIA · BOGOTÁ',['pexia-1', 'caso-15', 'caso-16', 'caso-17']],
   ['Reducción mamaria','reduccion-mamaria-bogota','Reducción mamaria','CIRUGÍA MAMARIA · BOGOTÁ',[]],
-  ['Explantación mamaria','explantacion-mamaria-bogota','Explantación mamaria','CIRUGÍA MAMARIA · BOGOTÁ',[]],
-  ['Ginecomastia','ginecomastia-bogota','Resección de ginecomastia masculina','CIRUGÍA MAMARIA · BOGOTÁ',[]],
+  ['Explantación mamaria','explantacion-mamaria-bogota','Explantación mamaria','CIRUGÍA MAMARIA · BOGOTÁ',['caso-18']],
+  ['Ginecomastia','ginecomastia-bogota','Resección de ginecomastia masculina','CIRUGÍA MAMARIA · BOGOTÁ',['caso-19', 'caso-20', 'caso-21']],
   ['Blefaroplastia','blefaroplastia-bogota','Cirugía de párpados (blefaroplastia)','CIRUGÍA FACIAL · BOGOTÁ',['blefaroplastia-1']],
   ['Liposucción de papada','liposuccion-papada-bogota','Liposucción de papada','CIRUGÍA FACIAL · BOGOTÁ',['papada-1','papada-2']],
   ['Lifting facial','lifting-facial-bogota','Lifting facial','CIRUGÍA FACIAL · BOGOTÁ',[]],
-  ['Otoplastia','otoplastia-bogota','Otoplastia','CIRUGÍA FACIAL · BOGOTÁ',[]],
+  ['Otoplastia','otoplastia-bogota','Otoplastia','CIRUGÍA FACIAL · BOGOTÁ',['caso-22']],
   ['Bichectomía','bichectomia-bogota','Bichectomía','CIRUGÍA FACIAL · BOGOTÁ',['bichectomia-1']],
-  ['Toxina botulínica','toxina-botulinica-bogota','Toxina botulínica (Botox)','MEDICINA ESTÉTICA · BOGOTÁ',[]],
-  ['Ácido hialurónico','acido-hialuronico-bogota','Ácido hialurónico','MEDICINA ESTÉTICA · BOGOTÁ',[]],
+  ['Toxina botulínica','toxina-botulinica-bogota','Toxina botulínica (Botox)','MEDICINA ESTÉTICA · BOGOTÁ',['caso-23']],
+  ['Ácido hialurónico','acido-hialuronico-bogota','Ácido hialurónico','MEDICINA ESTÉTICA · BOGOTÁ',['caso-24', 'caso-25']],
   ['Bioestimulación de colágeno','bioestimuladores-colageno-bogota','Bioestimuladores de colágeno','MEDICINA ESTÉTICA · BOGOTÁ',[]],
   ['Plasma rico en plaquetas','plasma-rico-plaquetas-bogota','Plasma rico en plaquetas (PRP)','MEDICINA ESTÉTICA · BOGOTÁ',[]],
   ['Skinboosters e hidratación profunda','skinboosters-hidratacion-bogota','Skinboosters e hidratación profunda','MEDICINA ESTÉTICA · BOGOTÁ',[]],
@@ -319,7 +319,12 @@ function internationalContent(group){
   };
 }
 
-const treatmentImages = {};
+const treatmentImages = {
+  'calidad-textura-piel-bogota':'piel',
+  'bioestimuladores-colageno-bogota':'colageno',
+  'plasma-rico-plaquetas-bogota':'prp',
+  'skinboosters-hidratacion-bogota':'hidratacion'
+};
 function gallery(config){
   const photo=treatmentImages[config.slug];
   if(photo)return `<section class="pp-section treatment-view"><div class="pp-heading"><p class="eyebrow">EL PROCEDIMIENTO</p><h2>${escape(config.title)}</h2></div><button class="pp-result-image" type="button" data-lightbox-src="assets/results/${photo}.webp"><img src="assets/results/${photo}.webp" loading="lazy" alt="${escape(config.title)}"></button></section>`;
