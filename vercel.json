@@ -6,6 +6,17 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "drdanielmedina.vercel.app"
+        }
+      ],
+      "destination": "https://www.drdanielmedina.com/",
+      "statusCode": 301
+    },
+    {
       "source": "/:path*",
       "has": [
         {

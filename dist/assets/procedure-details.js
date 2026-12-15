@@ -38,7 +38,7 @@ window.approvedProcedureDetails={
       "blocks": [
         {
           "type": "p",
-          "text": "Eres buen candidato si:"
+          "text": "Eres buena candidata si:"
         },
         {
           "type": "list",
@@ -70,7 +70,7 @@ window.approvedProcedureDetails={
         },
         {
           "type": "p",
-          "text": "Si no eres candidato, te lo diremos con claridad en la consulta y te orientaremos hacia la opción que sí te conviene."
+          "text": "Si no eres candidata, te lo diremos con claridad en la consulta y te orientaremos hacia la opción que sí te conviene."
         }
       ]
     },
@@ -275,7 +275,7 @@ window.approvedProcedureDetails={
       "blocks": [
         {
           "type": "p",
-          "text": "Eres buen candidato si:"
+          "text": "Eres buena candidata si:"
         },
         {
           "type": "list",
