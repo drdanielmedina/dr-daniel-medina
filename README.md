@@ -32,7 +32,7 @@ Las reseñas visibles y sus datos estructurados se generan desde `dist/data/revi
 node scripts/build-content.mjs
 ```
 
-El workflow `.github/workflows/sync-google-reviews.yml` queda programado para consultar Google Business Profile diariamente, regenerar el HTML y publicar el cambio mediante el flujo normal de GitHub/Vercel.
+El flujo Google reviews está desactivado por defecto. Al activarlo consulta cada día a las 06:17 de Bogotá hasta las 50 reseñas más recientes por modificación y sustituye la selección por las que tienen texto y puntuación. El promedio corresponde a las mostradas. Conserva el original y prioriza las traducciones manuales de scripts/review-translations.json. Reutiliza las automáticas mientras el comentario siga en el conjunto y no cambie. Ante un error de API conserva la última publicación.
 
 Cuando se obtenga acceso al perfil deben configurarse estos secretos del repositorio:
 
@@ -41,6 +41,9 @@ Cuando se obtenga acceso al perfil deben configurarse estos secretos del reposit
 - `GBP_REFRESH_TOKEN`
 - `GBP_ACCOUNT_ID`
 - `GBP_LOCATION_ID`
+- `TRANSLATION_API_KEY` restringida a Cloud Translation API Basic v2. Requiere habilitar facturación y puede generar cargos.
+
+Usar OAuth con permiso business.manage y acceso a la ubicación. Solo se manda el comentario a Cloud Translation para detectar y traducir. Revisar el tratamiento de datos antes de activar. En GitHub → Settings → Secrets and variables → Actions, configurar los secretos y crear la variable REVIEWS_SYNC_ENABLED con valor true. Ejecutar Google reviews desde Actions en main y confirmar que Vercel acepta el commit del bot. Para pausar, retirar la variable.
 
 Nunca se deben guardar credenciales en archivos del repositorio.
 

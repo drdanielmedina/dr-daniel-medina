@@ -1,6 +1,7 @@
+import { translateReviews } from './translate-reviews.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 
-const required=['GBP_CLIENT_ID','GBP_CLIENT_SECRET','GBP_REFRESH_TOKEN','GBP_ACCOUNT_ID','GBP_LOCATION_ID'];
+const required=['TRANSLATION_API_KEY','GBP_CLIENT_ID','GBP_CLIENT_SECRET','GBP_REFRESH_TOKEN','GBP_ACCOUNT_ID','GBP_LOCATION_ID'];
 const missing=required.filter(key=>!process.env[key]);
 if(missing.length)throw new Error(`Missing secrets: ${missing.join(', ')}`);
 
@@ -12,22 +13,27 @@ if(!tokenResponse.ok)throw new Error(`OAuth refresh failed: ${tokenResponse.stat
 const {access_token}=await tokenResponse.json();
 const endpoint=`https://mybusiness.googleapis.com/v4/accounts/${encodeURIComponent(process.env.GBP_ACCOUNT_ID)}/locations/${encodeURIComponent(process.env.GBP_LOCATION_ID)}/reviews?pageSize=50&orderBy=updateTime%20desc`;
 const response=await fetch(endpoint,{headers:{authorization:`Bearer ${access_token}`}});
-if(!response.ok)throw new Error(`Google Business Profile reviews failed: ${response.status} ${await response.text()}`);
+if(!response.ok)throw new Error(`Google Business Profile reviews failed: ${response.status}`);
 const payload=await response.json();
 const ratingValue={ONE:1,TWO:2,THREE:3,FOUR:4,FIVE:5};
 const reviews=(payload.reviews||[]).map(review=>({
   id:review.reviewId,
   author:review.reviewer?.displayName||'Paciente de Google',
-  profilePhotoUrl:review.reviewer?.profilePhotoUrl||null,
   rating:ratingValue[review.starRating],
   relativeTime:'Google Reviews',
   createTime:review.createTime,
   updateTime:review.updateTime,
   text:review.comment||''
-})).filter(review=>review.text && review.rating);
+})).filter(review=>review.text.trim() && review.rating);
 if(!reviews.length)throw new Error('No usable reviews returned. Keeping the current reviews.');
 const file=new URL('../dist/data/reviews.json',import.meta.url);
 const current=JSON.parse(await readFile(file,'utf8'));
+const manual=JSON.parse(await readFile(new URL('./review-translations.json',import.meta.url),'utf8'));
+await translateReviews(reviews,current.reviews,manual);
+if(JSON.stringify(current.reviews)===JSON.stringify(reviews)){
+  console.log('Google reviews unchanged');
+  process.exit(0);
+}
 current.updatedAt=new Date().toISOString();
 current.reviews=reviews;
 await writeFile(file,JSON.stringify(current,null,2)+'\n');
