@@ -18,7 +18,7 @@ const configs=[
     seoTitle:'Lipo en Bogotá · Liposucción HD',
     description:'¿Estás considerando una lipo en Bogotá? Conoce la liposucción de alta definición con el Dr. Daniel Medina, sus riesgos, la recuperación y los resultados.',
     intro:'Esculpimos el contorno para revelar la definición natural de tu musculatura.',
-    hero:'assets/doctor-surgery.jpg',gallery:['caso-01', 'caso-02', 'caso-03', 'caso-lipo-35']
+    hero:'assets/doctor-surgery.jpg',gallery:['caso-01', 'caso-02', 'caso-03', 'caso-lipo-35', 'caso-lipo-37-frente', 'caso-lipo-37-perfil']
   },
   {
     key:'ribs',slug:'remodelacion-costal-bogota',
@@ -27,7 +27,7 @@ const configs=[
     accent:'La armonía de la cintura comienza con una evaluación de su estructura.',
     description:'Remodelación costal B-Waist con valoración individual, planeación médica y seguimiento en Bogotá.',
     intro:'La remodelación costal busca modificar el contorno de la cintura actuando sobre las costillas inferiores.',
-    hero:'assets/doctor-surgery-side.jpg',gallery:['costal-1','costal-2','costal-3','costal-4']
+    hero:'assets/doctor-surgery-side.jpg',gallery:['costal-1','costal-2','costal-3','costal-4','caso-costal-38-espalda','caso-costal-38-frente','caso-costal-38-perfil']
   },
   {
     key:'mom',slug:'mommy-makeover-bogota',
@@ -41,7 +41,7 @@ const configs=[
 ];
 
 const secondarySpecs=[
-  ['Abdominoplastia','abdominoplastia-bogota','Abdominoplastia','CIRUGÍA CORPORAL · BOGOTÁ',['caso-09', 'caso-08', 'caso-07', 'caso-06']],
+  ['Abdominoplastia','abdominoplastia-bogota','Abdominoplastia','CIRUGÍA CORPORAL · BOGOTÁ',['caso-09', 'caso-08', 'caso-07', 'caso-abdo-39-frente', 'caso-abdo-39-tres-cuartos']],
   ['Aumento de glúteos','aumento-gluteos-bogota','Aumento de glúteos','CIRUGÍA CORPORAL · BOGOTÁ',['caso-10']],
   ['Cirugía de lipedema','cirugia-lipedema-bogota','Cirugía de lipedema','CIRUGÍA CORPORAL · BOGOTÁ',['caso-lipedema-espalda','caso-lipedema-frente','caso-lipedema-izq','caso-lipedema-der']],
   ['Mamoplastia de aumento con implantes','mamoplastia-aumento-bogota','Mamoplastia de aumento','CIRUGÍA MAMARIA · BOGOTÁ',['caso-11', 'caso-12', 'caso-13', 'caso-14']],
