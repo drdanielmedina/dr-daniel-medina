@@ -513,18 +513,6 @@ window.approvedProcedureDetails={
         },
         {
           "type": "p",
-          "text": "Complicaciones graves y muerte"
-        },
-        {
-          "type": "p",
-          "text": "En 2026 se publicaron 6 muertes asociadas a otra técnica por punciones (RibXcar) en Perú, Ecuador y México. En el estudio publicado de la técnica WASP no se reportaron muertes"
-        },
-        {
-          "type": "p",
-          "text": "Selección estricta del paciente, cirujano entrenado en la técnica, clínica habilitada y vigilancia posoperatoria"
-        },
-        {
-          "type": "p",
           "text": "Nuestro compromiso de seguridad: cirujano plástico certificado y entrenado en la técnica WASP (B-Waist), ecografía durante la cirugía, anestesiólogo presente, seguimiento de tus signos vitales en tiempo real con Apple Watch y la aplicación LISA, y cirugía en la Clínica Dhara, habilitada en Bogotá. Si no eres una candidata adecuada, no te operamos."
         }
       ]

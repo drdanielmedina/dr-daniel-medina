@@ -19,6 +19,14 @@ const reviewSchema=data.reviews.map(r=>({
   reviewBody:r.text
 }));
 let html=await readFile(indexPath,'utf8');
+const count=data.reviews.length;
+const average=data.reviews.reduce((sum,r)=>sum+r.rating,0)/count;
+html=html.replace(/<div class="google-rating">[\s\S]*?<\/div>/,`<div class="google-rating">
+<b>${average.toFixed(1)}</b>
+<span aria-hidden="true">${'★'.repeat(Math.round(average))}</span>
+<strong>Google</strong>
+<small data-es="Promedio de las ${count} reseñas mostradas" data-en="Average of the ${count} reviews shown">Promedio de las ${count} reseñas mostradas</small>
+</div>`);
 const rendered=`<!-- REVIEWS:START -->${cards}<!-- REVIEWS:END -->`;
 if(html.includes('<!-- REVIEWS:START -->')) html=html.replace(/<!-- REVIEWS:START -->[\s\S]*?<!-- REVIEWS:END -->/,rendered);
 else html=html.replace(/<div class="review-track">[\s\S]*?<\/div><div class="review-controls">/,`<div class="review-track">${rendered}</div><div class="review-controls">`);

@@ -1,7 +1,7 @@
 /* Featured procedures */
 .procedures .procedure-entry[href*="liposuccion"]{--case:url(results/lipo-hd-1-after.webp);--ratio:691.2/850;--frame:50% 100%/100% auto}
 .procedures .procedure-entry[href*="remodelacion"]{--case:url(results/costal-1-after.webp);--ratio:569.22/942;--shift:-5px;--frame:50% 45%/100% auto}
-.procedures .procedure-entry[href*="mommy"]{--case:url(results/mommy-1-after.webp);--ratio:594/850;--shift:5px;--frame:50% 48%/100% auto}
+.procedures .procedure-entry[href*="mommy"]{--case:url(results/caso-04-after.webp);--ratio:537/942;--shift:0px;--frame:50% 48%/100% auto}
 .procedures a.procedure-entry.reveal{
   isolation:isolate;position:relative;overflow:hidden;--shade:linear-gradient(180deg,#101114bb,transparent 17%,#10111455 31%,#101114d9 56%,#101114 89%);background:var(--shade) #000;color:white;
   min-height:clamp(460px,39vw,640px);border-radius:26px
@@ -82,3 +82,19 @@ html[lang=en] ul.procedure-links li a:after{content:"VIEW"}
 .legal details{margin:2rem 0;padding:1.5rem;background:#f5f4f1;border-radius:18px}
 .legal details a{display:block;padding:.4rem}
 html[lang=es] .legal article[lang=en],html[lang=en] .legal article[lang=es]{display:none}
+
+.hero-actions:has(.hero-instagram){display:flex;align-items:center;flex-flow:row wrap;gap:1rem}
+.hero-instagram{display:grid;place-items:center;width:48px;height:48px;border:1px solid currentColor;border-radius:50%;color:#333;transition:background .2s,color .2s}
+.hero-instagram:is(:hover,:focus-visible){background:#333;color:white}
+.google-rating{display:grid;grid-template-columns:max-content auto;gap:.25rem .8rem;justify-content:start}
+.google-rating b{font-size:2.3rem;line-height:1;grid-column:1/-1}
+.google-rating small{grid-column:1/-1}
+#contacto button.button.light-button[type="submit"]{background:#fff;color:#18251f;-webkit-text-fill-color:#18251f;opacity:1}
+#contacto button.button.light-button[type="submit"]:is(:hover,:focus-visible){background:#d9f8e5}
+.pp-results-grid .pp-result-image:has(img:is([src*="caso-24-"],[src*="caso-25-"])){aspect-ratio:528/468}
+.pp-results-grid .pp-result-image img:is([src*="caso-24-"],[src*="caso-25-"]){height:100%;object-fit:cover}
+@media(max-width:1150px){
+  .hero-actions:has(.hero-instagram){display:grid;grid-template-columns:1fr auto;gap:.7rem}
+  .hero-actions:has(.hero-instagram) .button:first-child{grid-column:1/-1}
+  .hero-actions:has(.hero-instagram) .button{width:100%;padding-inline:.6rem;white-space:normal;text-align:center}
+}

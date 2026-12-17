@@ -18,7 +18,7 @@ const configs=[
     seoTitle:'Lipo en Bogotá · Liposucción HD',
     description:'¿Estás considerando una lipo en Bogotá? Conoce la liposucción de alta definición con el Dr. Daniel Medina, sus riesgos, la recuperación y los resultados.',
     intro:'Esculpimos el contorno para revelar la definición natural de tu musculatura.',
-    hero:'assets/doctor-surgery.jpg',gallery:['caso-01', 'caso-02', 'caso-03']
+    hero:'assets/doctor-surgery.jpg',gallery:['caso-01', 'caso-02', 'caso-03', 'caso-lipo-35']
   },
   {
     key:'ribs',slug:'remodelacion-costal-bogota',
@@ -41,11 +41,11 @@ const configs=[
 ];
 
 const secondarySpecs=[
-  ['Abdominoplastia','abdominoplastia-bogota','Abdominoplastia','CIRUGÍA CORPORAL · BOGOTÁ',['caso-06', 'caso-07', 'caso-08', 'caso-09']],
+  ['Abdominoplastia','abdominoplastia-bogota','Abdominoplastia','CIRUGÍA CORPORAL · BOGOTÁ',['caso-09', 'caso-08', 'caso-07', 'caso-06']],
   ['Aumento de glúteos','aumento-gluteos-bogota','Aumento de glúteos','CIRUGÍA CORPORAL · BOGOTÁ',['caso-10']],
-  ['Cirugía de lipedema','cirugia-lipedema-bogota','Cirugía de lipedema','CIRUGÍA CORPORAL · BOGOTÁ',['lipedema-1','lipedema-2','lipedema-3']],
+  ['Cirugía de lipedema','cirugia-lipedema-bogota','Cirugía de lipedema','CIRUGÍA CORPORAL · BOGOTÁ',['caso-lipedema-espalda','caso-lipedema-frente','caso-lipedema-izq','caso-lipedema-der']],
   ['Mamoplastia de aumento con implantes','mamoplastia-aumento-bogota','Mamoplastia de aumento','CIRUGÍA MAMARIA · BOGOTÁ',['caso-11', 'caso-12', 'caso-13', 'caso-14']],
-  ['Pexia mamaria con o sin implantes','pexia-mamaria-bogota','Pexia mamaria con o sin implantes','CIRUGÍA MAMARIA · BOGOTÁ',['pexia-1', 'caso-15', 'caso-16', 'caso-17']],
+  ['Pexia mamaria con o sin implantes','pexia-mamaria-bogota','Pexia mamaria con o sin implantes','CIRUGÍA MAMARIA · BOGOTÁ',['caso-16', 'caso-17', 'pexia-1']],
   ['Reducción mamaria','reduccion-mamaria-bogota','Reducción mamaria','CIRUGÍA MAMARIA · BOGOTÁ',[]],
   ['Explantación mamaria','explantacion-mamaria-bogota','Explantación mamaria','CIRUGÍA MAMARIA · BOGOTÁ',['caso-18']],
   ['Ginecomastia','ginecomastia-bogota','Resección de ginecomastia masculina','CIRUGÍA MAMARIA · BOGOTÁ',['caso-19', 'caso-20', 'caso-21']],
