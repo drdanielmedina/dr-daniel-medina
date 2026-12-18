@@ -98,3 +98,7 @@ html[lang=es] .legal article[lang=en],html[lang=en] .legal article[lang=es]{disp
   .hero-actions:has(.hero-instagram) .button:first-child{grid-column:1/-1}
   .hero-actions:has(.hero-instagram) .button{width:100%;padding-inline:.6rem;white-space:normal;text-align:center}
 }
+
+/* Keep both views of the same Lipo HD case aligned without cropping. */
+.pp-results-grid .pp-result-image:has(img[src*="caso-lipo-37-"]){aspect-ratio:537/929}
+.pp-results-grid .pp-result-image img[src*="caso-lipo-37-"]{height:100%;object-fit:contain}

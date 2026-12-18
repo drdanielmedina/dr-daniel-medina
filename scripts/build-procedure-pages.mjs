@@ -27,7 +27,7 @@ const configs=[
     accent:'La armonía de la cintura comienza con una evaluación de su estructura.',
     description:'Remodelación costal B-Waist con valoración individual, planeación médica y seguimiento en Bogotá.',
     intro:'La remodelación costal busca modificar el contorno de la cintura actuando sobre las costillas inferiores.',
-    hero:'assets/doctor-surgery-side.jpg',gallery:['costal-1','costal-2','costal-3','costal-4','caso-costal-38-espalda','caso-costal-38-frente','caso-costal-38-perfil']
+    hero:'assets/doctor-surgery-side.jpg',gallery:['caso-costal-38-frente','costal-1','costal-2','costal-3','costal-4','caso-costal-38-espalda','caso-costal-38-perfil']
   },
   {
     key:'mom',slug:'mommy-makeover-bogota',
