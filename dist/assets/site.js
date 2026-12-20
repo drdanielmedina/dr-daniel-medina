@@ -202,7 +202,7 @@ function updateReviewLabel(button){
 }
 
 // Keep long reviews compact while preserving their complete original text.
-document.querySelectorAll('.review-slide>p').forEach(text=>{
+function addReviewExpander(text){
   if(Math.max(text.textContent.trim().length,text.dataset.es?.length||0,text.dataset.en?.length||0)<190)return;
   text.classList.add('review-collapsible');
   const more=document.createElement('button');
@@ -216,7 +216,8 @@ document.querySelectorAll('.review-slide>p').forEach(text=>{
     updateReviewLabel(more);
   });
   text.insertAdjacentElement('afterend',more);
-});
+}
+document.querySelectorAll('.review-slide>p').forEach(addReviewExpander);
 
 // Keep the loader brief and remove it entirely after the first reveal.
 window.addEventListener('load',()=>setTimeout(()=>{
@@ -284,10 +285,11 @@ document.querySelectorAll('.procedure-links li').forEach((item,index)=>{
 
 // Reviews use a true horizontal carousel: arrows, autoplay and touch scrolling.
 const reviewTrack=document.querySelector('.review-track');
-const reviewSlides=[...document.querySelectorAll('.review-slide')];
+let reviewSlides=[...(reviewTrack?.querySelectorAll('.review-slide')??[])];
 const reviewDots=document.querySelector('.review-dots');
 let reviewIndex=0,reviewTimer;
-if(reviewDots){
+function renderReviewDots(){
+  if(!reviewDots)return;
   reviewDots.innerHTML=reviewSlides.map((_,index)=>`<button type="button" aria-label="${language==="es"?"Ir a la reseña":"Go to review"} ${index+1}" data-review-dot="${index}"></button>`).join('');
 }
 function setReviewState(index,scroll=true){
@@ -302,10 +304,82 @@ function manualReview(step){setReviewState(reviewIndex+step);startReviewTimer()}
 next?.addEventListener('click',()=>manualReview(1));prev?.addEventListener('click',()=>manualReview(-1));
 reviewDots?.addEventListener('click',event=>{const dot=event.target.closest('[data-review-dot]');if(dot){setReviewState(Number(dot.dataset.reviewDot));startReviewTimer()}});
 let reviewScrollFrame;
-reviewTrack?.addEventListener('scroll',()=>{cancelAnimationFrame(reviewScrollFrame);reviewScrollFrame=requestAnimationFrame(()=>{const center=reviewTrack.scrollLeft+reviewTrack.clientWidth/2;let nearest=0;reviewSlides.forEach((slide,index)=>{if(Math.abs(slide.offsetLeft+slide.offsetWidth/2-center)<Math.abs(reviewSlides[nearest].offsetLeft+reviewSlides[nearest].offsetWidth/2-center))nearest=index});setReviewState(nearest,false)})},{passive:true});
+reviewTrack?.addEventListener('scroll',()=>{if(reviewTrack.scrollWidth<=reviewTrack.clientWidth)return;cancelAnimationFrame(reviewScrollFrame);reviewScrollFrame=requestAnimationFrame(()=>{const center=reviewTrack.scrollLeft+reviewTrack.clientWidth/2;let nearest=0;reviewSlides.forEach((slide,index)=>{if(Math.abs(slide.offsetLeft+slide.offsetWidth/2-center)<Math.abs(reviewSlides[nearest].offsetLeft+reviewSlides[nearest].offsetWidth/2-center))nearest=index});setReviewState(nearest,false)})},{passive:true});
 reviewTrack?.addEventListener('mouseenter',()=>clearInterval(reviewTimer));
 reviewTrack?.addEventListener('mouseleave',startReviewTimer);
-setReviewState(0,false);startReviewTimer();
+renderReviewDots();
+setReviewState(0,false);
+startReviewTimer();
+
+function liveReviewCard(review,index,template){
+  const card=template.cloneNode(true);
+  card.classList.remove('active');
+  card.dataset.reviewIndex=index;
+  card.querySelector('.review-more')?.remove();
+  const text=card.querySelector('p');
+  text.classList.remove('review-collapsible','expanded');
+  const marker=/\r?\n\s*\(Translated by Google\)\s*\r?\n/i;
+  const parts=review.text.trim().split(marker);
+  const hasTranslation=parts.length===2 && parts.every(part=>part.trim()) && !/\(Original\)/i.test(review.text);
+  text.dataset.es=hasTranslation?parts[0].trim():review.text;
+  text.dataset.en=hasTranslation?parts[1].trim():review.text;
+  text.textContent=text.dataset[language];
+  const author=card.querySelector('.review-author strong');
+  author.textContent=review.author||'Usuario de Google';
+  if(!review.author){
+    author.dataset.es='Usuario de Google';
+    author.dataset.en='Google user';
+  }
+  card.querySelector('.avatar').textContent=author.textContent.charAt(0);
+  const details=card.querySelector('.review-author small');
+  details.textContent='★'.repeat(review.rating)+' · Google';
+  if(hasTranslation){
+    const label=document.createElement('span');
+    label.dataset.es='';
+    label.dataset.en=' · Translated by Google';
+    details.append(label);
+  }
+  addReviewExpander(text);
+  return card;
+}
+
+async function loadLiveReviews(){
+  const template=reviewSlides[0];
+  if(!reviewTrack || !template)return;
+  try{
+    const response=await fetch('/api/google-reviews',{cache:'no-store',signal:AbortSignal.timeout(14000)});
+    if(!response.ok)return;
+    const {reviews,averageRating,totalReviewCount}=await response.json();
+    if(!Array.isArray(reviews))return;
+    const valid=reviews.filter(review=>typeof review?.text==='string' && review.text.trim() &&
+      Number.isInteger(review.rating) && review.rating>=1 && review.rating<=5 && typeof review.author==='string');
+    if(!valid.length)return;
+
+    const cards=valid.map((review,index)=>liveReviewCard(review,index,template));
+    const rating=document.querySelector('.google-rating');
+    if(rating){
+      const showRating=Number.isFinite(averageRating) && Number.isSafeInteger(totalReviewCount) && totalReviewCount>0;
+      rating.style.display=showRating?'':'none';
+      if(showRating){
+        rating.querySelector('b').textContent=averageRating.toFixed(1);
+        rating.querySelector('span').textContent='★'.repeat(Math.round(averageRating));
+        const count=rating.querySelector('small');
+        count.dataset.es=`${totalReviewCount} ${totalReviewCount===1?'reseña':'reseñas'} en Google`;
+        count.dataset.en=`${totalReviewCount} Google ${totalReviewCount===1?'review':'reviews'}`;
+      }
+    }
+    reviewTrack.replaceChildren(...cards);
+    reviewTrack.scrollLeft=0;
+    reviewSlides=cards;
+    renderReviewDots();
+    applyLanguage();
+    setReviewState(0,false);
+    startReviewTimer();
+  }catch{
+    // Keep the existing cards when live reviews are unavailable.
+  }
+}
+loadLiveReviews();
 
 // FAQ behaves as a true accordion; mobile starts fully collapsed for scanning.
 const faqItems=[...document.querySelectorAll('.accordion details')];

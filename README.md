@@ -24,28 +24,21 @@ En Vercel usa:
 
 GitHub Pages se publica automáticamente desde `dist/` mediante `.github/workflows/deploy-pages.yml`. Cada cambio de la página que llegue a `main` actualiza la rama `gh-pages` y el preview público.
 
-## Reseñas y actualización automática
+## Reseñas de Google
 
-Las reseñas visibles y sus datos estructurados se generan desde `dist/data/reviews.json`:
+La portada consulta `/api/google-reviews` en Vercel. La función lee hasta ocho reseñas recientes y devuelve los textos y las estrellas junto con el promedio y el total informados por Google. La portada distingue la traducción que trae Google cuando la respuesta incluye el original seguido de «Translated by Google». Si una reseña llega en un solo idioma, conserva el texto original. Si falla la consulta, sigue visible la selección existente de `dist/data/reviews.json`.
 
-```bash
-node scripts/build-content.mjs
-```
+En **Vercel → dr-daniel-medina → Environment Variables**, configura estas variables para **Production**:
 
-El flujo Google reviews está desactivado por defecto. Al activarlo consulta cada día a las 06:17 de Bogotá hasta las 50 reseñas más recientes por modificación y sustituye la selección por las que tienen texto y puntuación. El promedio corresponde a las mostradas. Conserva el original y prioriza las traducciones manuales de scripts/review-translations.json. Reutiliza las automáticas mientras el comentario siga en el conjunto y no cambie. Ante un error de API conserva la última publicación.
+| Variable | Valor |
+| --- | --- |
+| `GBP_CLIENT_ID` | ID de cliente OAuth de Google |
+| `GBP_CLIENT_SECRET` | Secreto de cliente OAuth, de tipo Secret |
+| `GBP_REFRESH_TOKEN` | Token de actualización, de tipo Secret |
+| `GBP_ACCOUNT_ID` | ID de la cuenta de Perfil de Empresa |
+| `GBP_LOCATION_ID` | ID del consultorio |
 
-Cuando se obtenga acceso al perfil deben configurarse estos secretos del repositorio:
-
-- `GBP_CLIENT_ID`
-- `GBP_CLIENT_SECRET`
-- `GBP_REFRESH_TOKEN`
-- `GBP_ACCOUNT_ID`
-- `GBP_LOCATION_ID`
-- `TRANSLATION_API_KEY` restringida a Cloud Translation API Basic v2. Requiere habilitar facturación y puede generar cargos.
-
-Usar OAuth con permiso business.manage y acceso a la ubicación. Solo se manda el comentario a Cloud Translation para detectar y traducir. Revisar el tratamiento de datos antes de activar. En GitHub → Settings → Secrets and variables → Actions, configurar los secretos y crear la variable REVIEWS_SYNC_ENABLED con valor true. Ejecutar Google reviews desde Actions en main y confirmar que Vercel acepta el commit del bot. Para pausar, retirar la variable.
-
-Nunca se deben guardar credenciales en archivos del repositorio.
+El permiso OAuth es `https://www.googleapis.com/auth/business.manage`. Las variables de Vercel se aplican en el siguiente despliegue. Con las cinco guardadas, despliega y comprueba la portada en español e inglés. El endpoint devuelve `503` si falta configuración y `502` si Google no responde correctamente. Las reseñas se consultan en tiempo de ejecución, con `Cache-Control: no-store`. Las credenciales se usan en el servidor. La selección estática se regenera manualmente con `node scripts/build-content.mjs`.
 
 ## SEO y GEO incluidos
 
