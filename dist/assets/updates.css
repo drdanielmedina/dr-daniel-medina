@@ -92,13 +92,33 @@ html[lang=es] .legal article[lang=en],html[lang=en] .legal article[lang=es]{disp
 #contacto button.button.light-button[type="submit"]{background:#fff;color:#18251f;-webkit-text-fill-color:#18251f;opacity:1}
 #contacto button.button.light-button[type="submit"]:is(:hover,:focus-visible){background:#d9f8e5}
 .pp-results-grid .pp-result-image:has(img:is([src*="caso-24-"],[src*="caso-25-"])){aspect-ratio:528/468}
-.pp-results-grid .pp-result-image img:is([src*="caso-24-"],[src*="caso-25-"]){height:100%;object-fit:cover}
+.pp-results-grid .pp-result-image img:is([src*="caso-24-"],[src*="caso-25-"]){height:100%;object-fit:contain}
 @media(max-width:1150px){
   .hero-actions:has(.hero-instagram){display:grid;grid-template-columns:1fr auto;gap:.7rem}
   .hero-actions:has(.hero-instagram) .button:first-child{grid-column:1/-1}
   .hero-actions:has(.hero-instagram) .button{width:100%;padding-inline:.6rem;white-space:normal;text-align:center}
 }
 
-/* Keep both views of the same Lipo HD case aligned without cropping. */
-.pp-results-grid .pp-result-image:has(img[src*="caso-lipo-37-"]){aspect-ratio:537/929}
-.pp-results-grid .pp-result-image img[src*="caso-lipo-37-"]{height:100%;object-fit:contain}
+/* Use a shared portrait frame where a gallery mixes photo proportions. */
+.pp-results-grid:has(img:is(
+  [src*="/caso-lipo-37-"],
+  [src*="/caso-abdo-39-"],
+  [src*="/caso-lipedema-"],
+  [src*="/caso-costal-38-"],
+  [src*="/pexia-1-"]
+)) .pp-result-image {
+  aspect-ratio: 537 / 942;
+  background: black;
+}
+
+.pp-results-grid:has(img:is(
+  [src*="/caso-lipo-37-"],
+  [src*="/caso-abdo-39-"],
+  [src*="/caso-lipedema-"],
+  [src*="/caso-costal-38-"],
+  [src*="/pexia-1-"]
+)) .pp-result-image img {
+  height: 100%;
+  object-fit: contain;
+  transform: none;
+}

@@ -49,18 +49,11 @@ El permiso OAuth es `https://www.googleapis.com/auth/business.manage`. Las varia
 - Reseñas renderizadas en el HTML para que buscadores y asistentes no dependan únicamente de JavaScript.
 - Subpáginas estáticas e indexables para Liposucción HD, Remodelación Costal y Mommy Makeover, generadas desde el contenido aprobado del repositorio.
 
-## Mantenimiento semanal independiente
+## Auditoría SEO y GEO
 
-GitHub Actions ejecuta `.github/workflows/weekly-seo-geo.yml` todos los lunes a las 8:00 a. m. de Bogotá. El flujo no depende de ChatGPT ni de un computador encendido:
+GitHub Actions ejecuta `.github/workflows/weekly-seo-geo.yml` los lunes a las 8:00 a. m. de Bogotá. También se ejecuta cuando se actualiza el propio workflow en `main` y se puede iniciar en **Actions → Auditoría SEO y GEO → Run workflow**.
 
-- regenera el contenido estructurado aprobado desde los datos del repositorio;
-- audita metadatos, URL canónica, Open Graph, Twitter Cards, encabezados, JSON-LD, recursos, `robots.txt`, `sitemap.xml` y `llms.txt`;
-- guarda el reporte como artefacto de GitHub durante 90 días;
-- crea un commit únicamente cuando el generador produce un cambio real.
-
-También se puede ejecutar manualmente en **GitHub → Actions → Weekly SEO and GEO maintenance → Run workflow**.
-
-Antes de conectar el dominio definitivo, se deben reemplazar las URLs del preview en `index.html`, `robots.txt`, `sitemap.xml`, `llms.txt` y `scripts/build-content.mjs`.
+El workflow usa permisos de lectura. Ejecuta `node scripts/audit-seo-geo.mjs`, agrega el resumen a la ejecución y guarda el informe como artefacto. Los resultados de la auditoría aparecen en GitHub Actions. El workflow no hace commits ni despliega el sitio.
 
 ## Contenido pendiente antes del lanzamiento
 

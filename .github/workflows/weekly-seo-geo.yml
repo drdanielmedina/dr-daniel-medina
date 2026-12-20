@@ -1,0 +1,37 @@
+name: Auditoría SEO y GEO
+
+on:
+  schedule:
+    - cron: '0 13 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/weekly-seo-geo.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Ejecutar auditoría
+        run: node scripts/audit-seo-geo.mjs
+      - name: Mostrar resumen
+        if: ${{ always() && hashFiles('seo-geo-report.md') != '' }}
+        run: head -n 6 seo-geo-report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Guardar informe
+        if: ${{ always() && hashFiles('seo-geo-report.md') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: auditoria-seo-geo
+          path: seo-geo-report.md
+          retention-days: 30
